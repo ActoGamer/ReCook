@@ -41,7 +41,7 @@ function Stagger({ i, children }: { i: number; children: ReactNode }) {
 
 export default function RecipeDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { getRecipe, isFavourite, toggleFavourite, currentUserId } = useRecipes();
+  const { getRecipe, isFavourite, toggleFavourite, currentUserId, loading } = useRecipes();
   const insets = useSafeAreaInsets();
   const { height: screenH } = useWindowDimensions();
   const blurTargetRef = useRef<ComponentRef<typeof View> | null>(null);
@@ -75,6 +75,8 @@ export default function RecipeDetailScreen() {
   const recipe = getRecipe(id);
   const close = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
+  if (!recipe && loading) return <View style={styles.root} />;
+
   if (!recipe) {
     return (
       <View style={[styles.root, styles.center]}>
@@ -95,7 +97,8 @@ export default function RecipeDetailScreen() {
 
       {/* Full-screen photo. On Android, BlurTargetView is what BlurView samples. */}
       <BlurTargetView ref={blurTargetRef} style={StyleSheet.absoluteFill}>
-        <Animated.View style={[StyleSheet.absoluteFill, photoStyle]}>
+        {/* Taller than the screen so the upward parallax never reveals the background. */}
+        <Animated.View style={[styles.photo, { height: screenH + 220 }, photoStyle]}>
           <Image source={{ uri: recipe.imageUrl }} style={StyleSheet.absoluteFill} contentFit="cover" transition={300} />
         </Animated.View>
         <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: '#000' }, shadeStyle]} />
@@ -126,7 +129,7 @@ export default function RecipeDetailScreen() {
                 />
               </View>
               <Text style={styles.author}>
-                by {authorLabel(recipe.author)}
+                {recipe.author.isOfficial ? 'Oficial ReCook' : `by ${authorLabel(recipe.author)}`}
                 {parent ? <Text style={styles.authorMuted}>{`  ·  ReCook of ${parent.title}`}</Text> : null}
               </Text>
             </Stagger>
@@ -233,6 +236,7 @@ export default function RecipeDetailScreen() {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#000' },
+  photo: { position: 'absolute', top: 0, left: 0, right: 0 },
   center: { alignItems: 'center', justifyContent: 'center' },
   notFound: { color: colors.white, fontSize: 17, fontFamily: fonts.medium },
   topBar: {

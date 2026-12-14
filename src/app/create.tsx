@@ -3,6 +3,7 @@ import { Check, X } from 'lucide-react-native';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 import { useState } from 'react';
 import {
+  ActivityIndicator,
   Alert,
   KeyboardAvoidingView,
   Platform,
@@ -40,7 +41,21 @@ const MEAL_OPTIONS: { value: MealType; label: string }[] = [
  *   /create?edit=<id>      → edit one of your recipes
  */
 export default function CreateRecipeScreen() {
+  const { loading } = useRecipes();
   const { recook, edit } = useLocalSearchParams<{ recook?: string; edit?: string }>();
+  // The form reads its initial values once, so wait for the recipes to load
+  // (matters when /create?recook=… is opened directly, e.g. a deep link).
+  if (loading) {
+    return (
+      <View style={[styles.safe, { alignItems: 'center', justifyContent: 'center' }]}>
+        <ActivityIndicator color={colors.text} />
+      </View>
+    );
+  }
+  return <RecipeForm key={edit ?? recook ?? 'new'} recook={recook} edit={edit} />;
+}
+
+function RecipeForm({ recook, edit }: { recook?: string; edit?: string }) {
   const { getRecipe, categories, createRecipe, updateRecipe } = useRecipes();
 
   const source = getRecipe(edit ?? recook ?? '');

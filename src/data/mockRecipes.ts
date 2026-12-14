@@ -152,7 +152,7 @@ export const MOCK_RECIPES: Recipe[] = [
     title: 'Tomato Pie',
     description:
       'A savoury shortcrust tart with a turmeric-and-Marmite soya filling under a layer of sliced tomatoes and fresh basil.',
-    imageUrl: img('1565299624946-b28f40a0ae38'),
+    imageUrl: img('1503767849114-976b67568b02'),
     author: OFFICIAL,
     mealType: 'lunch',
     tags: ['pies', 'tomatoes', 'light food', 'bakery'],

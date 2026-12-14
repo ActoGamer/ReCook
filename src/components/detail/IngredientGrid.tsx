@@ -12,9 +12,7 @@ export function IngredientGrid({ ingredients }: { ingredients: Ingredient[] }) {
           <Text style={styles.name} numberOfLines={2}>
             {i.name}
           </Text>
-          <Text style={styles.qty} numberOfLines={1}>
-            {i.quantity}
-          </Text>
+          <Text style={styles.qty}>{i.quantity}</Text>
         </View>
       ))}
     </View>
@@ -25,7 +23,6 @@ const styles = StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 10, columnGap: 20 },
   cell: {
     width: '46%',
-    flexGrow: 1,
     flexDirection: 'row',
     alignItems: 'baseline',
     justifyContent: 'space-between',
@@ -38,5 +35,5 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     fontFamily: fonts.semibold,
   },
-  qty: { color: colors.white, fontSize: 14.5, fontFamily: fonts.regular },
+  qty: { flexShrink: 0, color: colors.white, fontSize: 14.5, fontFamily: fonts.regular },
 });
